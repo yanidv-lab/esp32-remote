@@ -1,0 +1,104 @@
+<body style="margin:0; background:#222; display:flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: white;">
+  <div
+    style="max-width: 360px; width: 90%; background: #222; border-radius: 20px; box-shadow: 0 0 25px #0a74da; padding: 30px; box-sizing: border-box; text-align: center;">
+    <h2 style="margin-bottom: 20px; font-size: 2rem;">ESP32 A.C. Remote</h2>
+
+    <div id="time" style="font-size: 1.4rem; margin-bottom: 20px; font-weight: 600;"></div>
+
+    <!-- Temperature display bar -->
+    <div style="background: #0a74da; border-radius: 15px; padding: 15px 0; font-size: 2rem; font-weight: bold; width: 140px; margin: 0 auto 30px auto; box-shadow: inset 0 -5px 0 #084a7d;">
+      Temp: <span id="tempDisplay">23</span>°C
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 50px; align-items: center;">
+      <div style="display: flex; flex-direction: column; gap: 25px;">
+        <button id="tempPlus" title="Increase Temperature" style="
+          width: 70px;
+          height: 70px;
+          background: #0a74da;
+          border-radius: 50%;
+          border: none;
+          font-size: 2rem;
+          font-weight: bold;
+          color: white;
+          box-shadow: inset 0 -5px 0 #084a7d;
+          cursor: pointer;
+          user-select: none;
+          transition: transform 0.1s ease, box-shadow 0.1s ease;
+        " onmousedown="pressButton(this)" onmouseup="releaseButton(this)" onmouseleave="releaseButton(this)" onclick="changeTemp(1)">+</button>
+
+        <button id="tempMinus" title="Decrease Temperature" style="
+          width: 70px;
+          height: 70px;
+          background: #0a74da;
+          border-radius: 50%;
+          border: none;
+          font-size: 2rem;
+          font-weight: bold;
+          color: white;
+          box-shadow: inset 0 -5px 0 #084a7d;
+          cursor: pointer;
+          user-select: none;
+          transition: transform 0.1s ease, box-shadow 0.1s ease;
+        " onmousedown="pressButton(this)" onmouseup="releaseButton(this)" onmouseleave="releaseButton(this)" onclick="changeTemp(-1)">-</button>
+      </div>
+
+      <button id="powerBtn" title="Power" style="
+          width: 100px;
+          height: 100px;
+          background: #e53935;
+          border-radius: 50%;
+          border: none;
+          font-size: 1.4rem;
+          font-weight: bold;
+          color: white;
+          box-shadow: 0 5px 0 #b02525;
+          cursor: pointer;
+          user-select: none;
+          transition: background-color 0.3s ease, box-shadow 0.1s ease;
+        " onclick="togglePower(this)">POWER</button>
+    </div>
+  </div>
+
+  <script>
+    let temp = 23;
+    function updateTime() {
+      const now = new Date();
+      document.getElementById('time').textContent = 'Current Time: ' + now.toLocaleTimeString();
+    }
+
+    function changeTemp(delta) {
+      temp += delta;
+      if (temp < 16) temp = 16;  // min temp limit
+      if (temp > 30) temp = 30;  // max temp limit
+      document.getElementById('tempDisplay').textContent = temp;
+    }
+
+    // Button pressed visual effect for + and - buttons
+    function pressButton(btn) {
+      btn.style.transform = 'translateY(4px)';
+      btn.style.boxShadow = 'none';
+    }
+    function releaseButton(btn) {
+      btn.style.transform = 'translateY(0)';
+      btn.style.boxShadow = 'inset 0 -5px 0 #084a7d';
+    }
+
+    // Power button toggle color and pressed effect
+    function togglePower(btn) {
+      const on = btn.dataset.on === 'true';
+      if (on) {
+        btn.style.backgroundColor = '#e53935'; // red off
+        btn.style.boxShadow = '0 5px 0 #b02525';
+        btn.dataset.on = 'false';
+      } else {
+        btn.style.backgroundColor = '#4caf50'; // green on
+        btn.style.boxShadow = '0 3px 0 #357a38 inset';
+        btn.dataset.on = 'true';
+      }
+    }
+
+    updateTime();
+    setInterval(updateTime, 1000);
+  </script>
+</body>
